@@ -80,8 +80,8 @@ Rcpp::List lpml_parcov(const arma::mat& Outcome,
 					mat W(J, nw*J, fill::zeros);
 					if (!grouped) {
 						for (int j = 0; j < J; ++j) {
-							X(j, span(j*xcols, (j+1)*xcols-1)) = x_i;
-							W(j, span(j*nw, (j+1)*nw-1)) = w_i;
+							X(j, arma::span(j*xcols, (j+1)*xcols-1)) = x_i;
+							W(j, arma::span(j*nw, (j+1)*nw-1)) = w_i;
 						}
 					} else {
 						rowvec wstar_i(nw, fill::zeros);
@@ -91,8 +91,8 @@ Rcpp::List lpml_parcov(const arma::mat& Outcome,
 							wstar_i.tail(nn) =  w_i;
 						}
 						for (int j = 0; j < J; ++j) {
-							X(j, span(j*xcols, (j+1)*xcols-1)) = x_i;
-							W(j, span(j*nw, (j+1)*nw-1)) = wstar_i;
+							X(j, arma::span(j*xcols, (j+1)*xcols-1)) = x_i;
+							W(j, arma::span(j*nw, (j+1)*nw-1)) = wstar_i;
 						}
 					}
 					mat Xstar = arma::join_horiz(X, W);
@@ -170,8 +170,8 @@ Rcpp::List dic_parcov(const arma::mat& Outcome,
 		mat W(J, nw*J, fill::zeros);
 		if (!grouped) {
 			for (int j = 0; j < J; ++j) {
-				X(j, span(j*xcols, (j+1)*xcols-1)) = x_i;
-				W(j, span(j*nw, (j+1)*nw-1)) = w_i;
+				X(j, arma::span(j*xcols, (j+1)*xcols-1)) = x_i;
+				W(j, arma::span(j*nw, (j+1)*nw-1)) = w_i;
 			}
 		} else {
 			rowvec wstar_i(nw, fill::zeros);
@@ -181,8 +181,8 @@ Rcpp::List dic_parcov(const arma::mat& Outcome,
 				wstar_i.tail(nn) =  w_i;
 			}
 			for (int j = 0; j < J; ++j) {
-				X(j, span(j*xcols, (j+1)*xcols-1)) = x_i;
-				W(j, span(j*nw, (j+1)*nw-1)) = wstar_i;
+				X(j, arma::span(j*xcols, (j+1)*xcols-1)) = x_i;
+				W(j, arma::span(j*nw, (j+1)*nw-1)) = wstar_i;
 			}
 		}
 		mat Xstar = arma::join_horiz(X, W);
@@ -223,8 +223,8 @@ Rcpp::List dic_parcov(const arma::mat& Outcome,
 					mat W(J, nw*J, fill::zeros);
 					if (!grouped) {
 						for (int j = 0; j < J; ++j) {
-							X(j, span(j*xcols, (j+1)*xcols-1)) = x_i;
-							W(j, span(j*nw, (j+1)*nw-1)) = w_i;
+							X(j, arma::span(j*xcols, (j+1)*xcols-1)) = x_i;
+							W(j, arma::span(j*nw, (j+1)*nw-1)) = w_i;
 						}
 					} else {
 						rowvec wstar_i(nw, fill::zeros);
@@ -234,8 +234,8 @@ Rcpp::List dic_parcov(const arma::mat& Outcome,
 							wstar_i.tail(nn) =  w_i;
 						}
 						for (int j = 0; j < J; ++j) {
-							X(j, span(j*xcols, (j+1)*xcols-1)) = x_i;
-							W(j, span(j*nw, (j+1)*nw-1)) = wstar_i;
+							X(j, arma::span(j*xcols, (j+1)*xcols-1)) = x_i;
+							W(j, arma::span(j*nw, (j+1)*nw-1)) = wstar_i;
 						}
 					}
 					mat Xstar = arma::join_horiz(X, W);
