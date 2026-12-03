@@ -273,7 +273,7 @@ Rcpp::List fmodel3pp(const arma::mat& Outcome,
 				mat V = arma::diagmat(SD.row(i));
 				mat W(J, nw*J, fill::zeros);
 				for (int j = 0; j < J; ++j) {
-					W(j, span(j*nw, (j+1)*nw-1)) = wstar_i;
+					W(j, arma::span(j*nw, (j+1)*nw-1)) = wstar_i;
 				}
 				vec resid_i = arma::trans(resid.row(i)) - W * gam_k;
 				mat qq = ntk * resid_i * resid_i.t() + (ntk - 1.0) * V * R * V;
@@ -358,7 +358,7 @@ Rcpp::List fmodel3pp(const arma::mat& Outcome,
 					mat V = arma::diagmat(SD.row(i));
 					mat W(J, nw*J, fill::zeros);
 					for (int j = 0; j < J; ++j) {
-						W(j, span(j*nw, (j+1)*nw-1)) = wstar_i;
+						W(j, arma::span(j*nw, (j+1)*nw-1)) = wstar_i;
 					}
 					vec resid_i = arma::trans(resid.row(i)) - W * gam_k;
 					mat dAd = ntk * resid_i * resid_i.t() + (ntk - 1.0) * V * R * V;
@@ -675,7 +675,7 @@ Rcpp::List fmodel3pp(const arma::mat& Outcome,
 					mat V = arma::diagmat(SD.row(i));
 					mat W(J, nw*J, fill::zeros);
 					for (int j = 0; j < J; ++j) {
-						W(j, span(j*nw, (j+1)*nw-1)) = wstar_i;
+						W(j, arma::span(j*nw, (j+1)*nw-1)) = wstar_i;
 					}
 					vec resid_i = arma::trans(resid.row(i)) - W * gam_k;
 					resid_ikeep.row(i) = resid_i.t();
@@ -761,7 +761,7 @@ Rcpp::List fmodel3pp(const arma::mat& Outcome,
 						mat V = arma::diagmat(SD.row(i));
 						mat W(J, nw*J, fill::zeros);
 						for (int j = 0; j < J; ++j) {
-							W(j, span(j*nw, (j+1)*nw-1)) = wstar_i;
+							W(j, arma::span(j*nw, (j+1)*nw-1)) = wstar_i;
 						}
 						vec resid_i = arma::trans(resid.row(i)) - W * gam_k;
 						mat dAd = ntk * resid_i * resid_i.t() + (ntk - 1.0) * V * R * V;
