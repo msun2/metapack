@@ -189,7 +189,7 @@ Rcpp::List fmodel1(const arma::mat& Outcome,
 				rowvec w_i = WCovariate.row(i);
 				mat W(J, nw*J, fill::zeros);
 				for (int j = 0; j < J; ++j) {
-					W(j, span(j*nw, (j+1)*nw-1)) = w_i;
+					W(j, arma::span(j*nw, (j+1)*nw-1)) = w_i;
 				}
 				vec resid_i2 = arma::square(arma::trans(resid.row(i)) - W * gam_k);
 				vec sig2inv(J);
@@ -319,7 +319,7 @@ Rcpp::List fmodel1(const arma::mat& Outcome,
 					rowvec w_i = WCovariate.row(i);
 					mat W(J, nw*J, fill::zeros);
 					for (int j = 0; j < J; ++j) {
-						W(j, span(j*nw, (j+1)*nw-1)) = w_i;
+						W(j, arma::span(j*nw, (j+1)*nw-1)) = w_i;
 					}
 					vec resid_i = arma::trans(resid.row(i)) - W * gam_k;
 					resid_ikeep.row(i) = resid_i.t();
