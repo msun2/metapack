@@ -124,7 +124,7 @@ double loglik_delta_m4(const double& logdel,
 		mat V = arma::diagmat(SD.row(i));
 		mat W(J, nw*J, fill::zeros);
 		for (int j = 0; j < J; ++j) {
-			W(j, span(j*nw, (j+1)*nw-1)) = w_i;
+			W(j, arma::span(j*nw, (j+1)*nw-1)) = w_i;
 		}
 		double ntk = Npt(i);
 		vec resid_i = arma::trans(resid.row(i)) - W * gam_k;
@@ -185,7 +185,7 @@ double loglik_delta_m4p(const double& logdel,
 		mat V = arma::diagmat(SD.row(i));
 		mat W(J, nw*J, fill::zeros);
 		for (int j = 0; j < J; ++j) {
-			W(j, span(j*nw, (j+1)*nw-1)) = wstar_i;
+			W(j, arma::span(j*nw, (j+1)*nw-1)) = wstar_i;
 		}
 		double ntk = Npt(i);
 		vec resid_i = arma::trans(resid.row(i)) - W * gam_k;
@@ -246,7 +246,7 @@ double loglik_vRho_m4(const arma::vec& vRho,
 		mat V = arma::diagmat(SD.row(i));
 		mat W(J, nw*J, fill::zeros);
 		for (int j = 0; j < J; ++j) {
-			W(j, span(j*nw, (j+1)*nw-1)) = w_i;
+			W(j, arma::span(j*nw, (j+1)*nw-1)) = w_i;
 		}
 		double ntk = Npt(i);
 		vec resid_i = arma::trans(resid.row(i)) - W * gam_k;
@@ -317,7 +317,7 @@ double loglik_vRho_m4p(const arma::vec& vRho,
 		mat V = arma::diagmat(SD.row(i));
 		mat W(J, nw*J, fill::zeros);
 		for (int j = 0; j < J; ++j) {
-			W(j, span(j*nw, (j+1)*nw-1)) = wstar_i;
+			W(j, arma::span(j*nw, (j+1)*nw-1)) = wstar_i;
 		}
 		double ntk = Npt(i);
 		vec resid_i = arma::trans(resid.row(i)) - W * gam_k;
