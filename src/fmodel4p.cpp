@@ -357,7 +357,7 @@ Rcpp::List fmodel4p(const arma::mat& Outcome,
 				mat V = arma::diagmat(SD.row(i));
 				mat W(J, nw*J, fill::zeros);
 				for (int j = 0; j < J; ++j) {
-					W(j, span(j*nw, (j+1)*nw-1)) = wstar_i;
+					W(j, arma::span(j*nw, (j+1)*nw-1)) = wstar_i;
 				}
 				double ntk = Npt(i);
 				vec resid_i = arma::trans(resid.row(i)) - W * gam_k;
@@ -680,7 +680,7 @@ Rcpp::List fmodel4p(const arma::mat& Outcome,
 					mat V = arma::diagmat(SD.row(i));
 					mat W(J, nw*J, fill::zeros);
 					for (int j = 0; j < J; ++j) {
-						W(j, span(j*nw, (j+1)*nw-1)) = wstar_i;
+						W(j, arma::span(j*nw, (j+1)*nw-1)) = wstar_i;
 					}
 					double ntk = Npt(i);
 					vec resid_i = arma::trans(resid.row(i)) - W * gam_k;
